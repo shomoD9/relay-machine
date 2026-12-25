@@ -1,0 +1,13 @@
+{
+  "name": "relay-machine",
+  "owner": {"name": "Shomo", "url": "https://shomo.dev"},
+  "description": "Relay Machine, a Claude Code plugin that hands coding work to whichever of your plans has room.",
+  "plugins": [
+    {
+      "name": "relay-machine",
+      "source": "./",
+      "description": "Claude writes the spec and judges the result. A background agent writes the code, on whichever of your plans has room: Codex or Claude.",
+      "category": "development"
+    }
+  ]
+}

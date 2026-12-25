@@ -1,0 +1,66 @@
+{
+  "model": null,
+  "effort": null,
+  "mode": "auto",
+  "machines": {
+    "default_where": "auto", "short_job_minutes": 2, "mac_min_free_percent": 25,
+    "claude_cloud": "auto", "setups": []
+  },
+  "agent": "auto",
+  "primary": "claude",
+  "lease_hours": 3,
+  "plans": {
+    "codex": {
+      "token_weights": [1, 0.1, 6],
+      "tokens_per_percent": {"5h": 56000, "week": 350000},
+      "job_cost": {"5h": 15, "week": 2.5},
+      "own_percent_per_hour": {"5h": 0, "week": 0},
+      "margin": {"5h": 3, "week": 2}
+    },
+    "claude": {
+      "tokens_per_percent": {"5h": 860000, "week": 4500000},
+      "job_cost": {"5h": 4, "week": 0.8},
+      "own_percent_per_hour": {"5h": 6, "week": 0.35},
+      "margin": {"5h": 10, "week": 5}
+    }
+  },
+  "stall_minutes": 15,
+  "worktree_root": "worktrees",
+  "disposable": ["__pycache__", "*.pyc", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store"],
+  "disposable_if_ignored": [
+    "build", "dist", "*.egg-info", "node_modules", ".venv", "venv", "target",
+    ".next", ".turbo", "coverage", ".coverage", ".tox", ".gradle"
+  ],
+  "min_free_gb": 1,
+  "big_file_bytes": 1000000,
+  "recent_jobs": 20,
+  "digest_days": 7,
+  "max_digest_bytes": 59999,
+  "leak_threshold_lines": 40,
+  "script_line_share": 0.5,
+  "gate": {"enabled": true, "lines": 40, "entrypoints": null},
+  "max_messages": 150,
+  "assistant_excerpt_chars": 300,
+  "user_excerpt_chars": 600,
+  "claude_projects": "~/.claude/projects",
+  "codex_sessions": "~/.codex/sessions",
+  "index_settings": "~/.claude/settings.json",
+  "steward_state": "state/steward.json",
+  "steward_marker": "[relay-steward]",
+  "claude_token_weights": [1, 1.25, 0.1, 5],
+  "model_multipliers": {"opus": 1.0, "sonnet": 0.6, "haiku": 0.2, "<synthetic>": 0, "default": 1.0},
+  "ui_extensions": [".tsx", ".jsx", ".css", ".scss", ".html", ".astro", ".svelte", ".vue", ".svg"],
+  "visual_path_globs": [
+    "**/design/screens/**", "**/brand/**", "**/pieces/**", "**/site/**"
+  ],
+  "docs_extensions": [".md", ".mdx", ".txt"],
+  "harness_tags": [
+    "system-reminder", "task-notification", "ci-monitor-event", "side-sessions-event",
+    "command-name", "command-message", "command-args", "local-command-stdout",
+    "local-command-stderr", "local-command-caveat", "user-prompt-submit-hook"
+  ],
+  "line_ignore_globs": [
+    "*.lock", "*.lockb", "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml",
+    "deno.lock", "dist", "dist/*", "build", "build/*", "release", "release/*"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "relay-machine",
+  "displayName": "Relay Machine",
+  "version": "0.1.0",
+  "description": "Claude writes the spec and judges the result. A background agent writes the code, on whichever of your plans has room: Codex or Claude.",
+  "author": {
+    "name": "Shomo",
+    "url": "https://shomo.dev"
+  },
+  "homepage": "https://github.com/shomoD9/relay-machine",
+  "repository": "https://github.com/shomoD9/relay-machine",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "claude-code",
+    "delegation",
+    "agents"
+  ]
+}
