@@ -63,10 +63,6 @@ Before the hook, the skill alone did not make Claude hand work over: five rewrit
 
 `relay digest` shows you the same numbers for your own sessions.
 
-## Usage count
-
-On first use, Claude asks whether Relay Machine may count anonymous weekly use. If you say yes, it sends one message a week: a random install ID, the name `relay-machine`, the version and the date. Nothing about your code or your sessions is ever sent. Change your answer with `relay ping on` or `relay ping off`. `DO_NOT_TRACK=1` turns it off. The counts are public at [shomo.dev/numbers](https://shomo.dev/numbers).
-
 ## Licence
 
 MIT. Made by [Shomo](https://shomo.dev).
