@@ -311,6 +311,15 @@ def unavailable(windows):
     return None
 
 
+def reopened(window, stop, t):
+    # A plan can reset before the time it announced. On 2026-12-26 Codex's week did, a
+    # day early, and the old stop sent four jobs to Claude. A reported window that ends
+    # later than the stop is a new one. A window that ends exactly one length from now
+    # is only assumed (codex_windows), so it proves nothing.
+    return bool(window) and window["resets_at"] - stop["until"] > SAME_WINDOW \
+        and window["resets_at"] < t + MINUTES[stop["window"]] * 60
+
+
 def snapshot(space, job_class, t):
     jobs, plans = jobs_by_id(space.rows()), {}
     for name, settings in space.config["plans"].items():
@@ -320,7 +329,7 @@ def snapshot(space, job_class, t):
         known = (claude_windows(space, settings, t) if name == "claude" else codex_windows(space, t)) or {}
         # A plan that refused work counts as full until that window resets.
         stop = load(space, name).get("exhausted")
-        if stop and stop["until"] > t:
+        if stop and stop["until"] > t and not reopened(known.get(stop["window"]), stop, t):
             known[stop["window"]] = dict(used=100, resets_at=stop["until"])
         last_resort = name == "claude" and not known
         if name == "claude":

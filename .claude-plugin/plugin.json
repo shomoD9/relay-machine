@@ -1,7 +1,7 @@
 {
   "name": "relay-machine",
   "displayName": "Relay Machine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude writes the spec and judges the result. A background agent writes the code, on whichever of your plans has room: Codex or Claude.",
   "author": {
     "name": "Shomo",

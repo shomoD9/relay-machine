@@ -377,6 +377,20 @@ class State(unittest.TestCase):
         view = plans.snapshot(self.space, "build", self.t + 4 * 3600)
         self.assertEqual(view["codex"]["windows"]["5h"]["used"], 0)
 
+    def test_a_week_that_resets_early_ends_the_stop(self):
+        # On 2026-12-26 Codex opened a new week a day before the time it had announced.
+        self.codex_log(10, 100, (3, 24))
+        plans.exhausted(self.space, "codex")
+        used = lambda: plans.snapshot(self.space, "build", self.t)["codex"]["windows"]["week"]["used"]
+        # A report on the same week leaves the stop in place, even below 100%.
+        self.codex_log(10, 99, (3, 24))
+        self.assertEqual(used(), 100)
+        self.codex_log(10, 3, (3, 160))
+        self.assertEqual(used(), 3)
+        # An old log only lets relay assume a fresh week. That proves nothing.
+        self.codex_log(10, 100, (3, -1))
+        self.assertEqual(used(), 100)
+
     def test_naming_an_agent_overrides_and_keeps_what_the_rule_said(self):
         self.codex_log(100, 100)
         decision = plans.route(self.space, "build", agent="codex")

@@ -130,6 +130,17 @@ class GateTest(unittest.TestCase):
                 self.assertEqual(self.hook(self.payload(50, path=path)), "")
         self.assertFalse(self.folder.exists())
 
+    def test_worktree_paths_are_classified_like_their_repo(self):
+        # An interface file keeps its class in Claude Code's and relay's worktrees.
+        # Other code beside it still counts, and so does a folder that only looks alike.
+        from relay.claude import write_kind
+        config, globs = self.space.config, ("**/notes/app/window.go",)
+        for folder in ("/r/notes", "/r/notes/.claude/worktrees/ux-1", "/w/worktrees/notes-20261225-0052-fix-it"):
+            with self.subTest(folder=folder):
+                self.assertNotEqual(write_kind(folder + "/app/window.go", config, globs), "other code")
+                self.assertEqual(write_kind(folder + "/app/server.go", config, globs), "other code")
+        self.assertEqual(write_kind("/w/worktrees/notes-next/app/window.go", config, globs), "other code")
+
     def test_job_and_keep_reset_allowance_and_keeps_stay_out_of_job_views(self):
         self.assertEqual(self.hook(self.payload(40)), "")
         self.space.record("start", "other-job", claude_session="unrelated")

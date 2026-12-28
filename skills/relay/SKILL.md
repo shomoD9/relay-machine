@@ -131,6 +131,7 @@ relay run --repo <path> --brief <file> --class <class> --title "<title>"
 - Classes: `build`, `fix-list`, `rename-move`, `port-config`, `release`, `tests`, `bugfix`, `measurement`, `map`, `other`.
 - Mode `auto` works in the checkout when it is clean, and in a worktree when it is not. A worktree has no installed dependencies, so the brief must say how to install them.
 - While it runs, do other work or end your turn. Don't read its log or check on it. Relay stops a job that prints nothing for 15 minutes.
+- Leave the job's branch and worktree alone until relay has ended the job. Don't commit there or merge main into it. Relay refuses work on a branch that moved, so a finished job is recorded as `failed` or `interrupted`. For a Claude job, run `relay done <id>` first and merge after that.
 
 ## Review
 

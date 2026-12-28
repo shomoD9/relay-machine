@@ -216,9 +216,18 @@ def visual_path_globs(config):
     return tuple(os.path.expanduser(pattern) for pattern in config["visual_path_globs"])
 
 
+def repo_path(path):
+    # A worktree holds the same files as its repo, so classify both alike.
+    # Claude Code keeps worktrees in REPO/.claude/worktrees/NAME, and relay in
+    # worktrees/REPO-DATE-TIME-TITLE.
+    path = re.sub(r"/\.claude/worktrees/[^/]+(?=/)", "", path)
+    return re.sub(r"(?<=/)worktrees/([^/]+?)-\d{8}-\d{4}-[^/]+(?=/)", r"\1", path)
+
+
 def write_kind(path, config, visual_globs):
     # Visual paths take precedence over extension-based classification.
     # A leading **/ can cover zero directories in a relative tool path.
+    path = repo_path(path)
     if any(fnmatchcase(path, pattern) or (pattern.startswith("**/") and fnmatchcase(path, pattern[3:]))
            for pattern in visual_globs):
         return VISUAL
